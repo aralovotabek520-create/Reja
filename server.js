@@ -1,53 +1,26 @@
-console.log('Web Serverni boshlash');
-const express = require('express');
-const app = express();
-const http = require('http');
-const fs = require('fs');   
+const http = require("http");
+const { MongoClient } = require("mongodb");
 
-// let user;
-// fs .readFile("database/user.json", "utf-8", (err, data) => {
-//     if(err) {
-//         console.log("ERROR: ", err);
-//     } else {
-//         user = JSON.parse(data);
-//     }
-// });
+const connectionString =
+  "mongodb+srv://Otabek:Sinchang2004@cluster0.z4mcrk4.mongodb.net/Reja";
 
-// 1: Kirish  codes
-app.use(express.static('public'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+const client = new MongoClient(connectionString);
 
-// 2:Session code
+client
+  .connect()
+  .then(() => {
+    console.log("MongoDB connection succeeded");
+    module.exports = client;
 
-// 3: views code
-app.set("views", "views");
-app.set("view engine", "ejs");
-
-// 4: Routing code
-app.post("/create-item", (req,res) => {
-    console.log(req.body);
-    res.json({test: "success"});
-});
-// app.get('/author', (req, res) => {
-//     res.render("author", { user: user });
-// });
-
-
-app.get('/', function(req, res) {
-    res.render("reja");
-});
-// app.get("/hello", function(req, res){
-//     res.end(`<h1 style='background: red;'>HELLO WORLD by Otabek</h1>`);
-// });
-// app.get("/gift", function(req, res){
-//     res.end("<h1>Siz sovgalar bolimidasiz</h1>");
-// });
-
-
-const server = http.createServer(app);
-let PORT = 3000;
-server.listen(PORT, function(){
-    console.log(`The Server is running succesfully on port ${PORT}, http://localhost:${PORT}`);
-});
-
+    const app = require("./app");
+    const server = http.createServer(app);
+    let PORT = 3000;
+    server.listen(PORT, function () {
+      console.log(
+        `The Server is running successfully on port ${PORT}, http://localhost:${PORT}`
+      );
+    });
+  })
+  .catch((err) => {
+    console.log("ERROR on connection MongoDB: ", err);
+  });
