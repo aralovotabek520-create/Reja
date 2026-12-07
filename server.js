@@ -35,7 +35,7 @@ app.post("/create-item", (req,res) => {
 
 
 app.get('/', function(req, res) {
-    res.render("harid");
+    res.render("reja");
 });
 // app.get("/hello", function(req, res){
 //     res.end(`<h1 style='background: red;'>HELLO WORLD by Otabek</h1>`);
@@ -48,6 +48,6 @@ app.get('/', function(req, res) {
 const server = http.createServer(app);
 let PORT = 3000;
 server.listen(PORT, function(){
-    console.log(`The Server is running succesfully on port ${PORT}`);
+    console.log(`The Server is running succesfully on port ${PORT}, http://localhost:${PORT}`);
 });
 
