@@ -17,19 +17,19 @@
 //B - TASK
 //Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin
 //masalan countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
-//  function countDigits(str) {
-//   if (typeof str !== "string") return 0;
+ function countDigits(str) {
+  if (typeof str !== "string") return 0;
 
-//   let count = 0;
-//   for (const char of str) {
-//     if (char >= "0" && char <= "9") {
-//       count++;
-//     }
-//   }
-//   return count;
-// }
+  let count = 0;
+  for (const char of str) {
+    if (char >= "0" && char <= "9") {
+      count++;
+    }
+  }
+  return count;
+}
 
-// console.log(countDigits("ad2a54y79wet0sfgb9"));
+console.log(countDigits("ad2a54y79wet0sfgb9"));
 
 
 
