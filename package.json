@@ -12,6 +12,7 @@
   "author": "bekzodAli",
   "license": "ISC",
   "dependencies": {
+    "16": "^0.0.2",
     "ejs": "^3.1.6",
     "express": "^4.17.3",
     "mongodb": "^3.2.6",

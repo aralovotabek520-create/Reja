@@ -1,9 +1,9 @@
 const http = require("http");
 const mongodb = require("mongodb");
 let db;
-const connectionString = "mongodb+srv://Otabek:Sinchang2004@cluster0.z4mcrk4.mongodb.net/Reja";
+const connectionString ="mongodb+srv://Otabek:Sinchang2004@cluster0.z4mcrk4.mongodb.net/Reja";
 mongodb.connect(connectionString, {
-    userNewUrlParser: true, 
+    useNewUrlParser: true, 
     useUnifiedTopology: true
 }, (err, client) => {
     if(err) console.log("ERROR on connection MongoDB", err);
