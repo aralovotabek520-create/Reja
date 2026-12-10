@@ -1,19 +1,82 @@
+//C - TASK
+class Shop {
+  constructor(non, lagmon, cola) {
+    this.non = non;
+    this.lagmon = lagmon;
+    this.cola = cola;
+  }
+
+  getTime() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    return `${hours}:${minutes}`;
+  }
+
+  qoldiq() {
+    const time = this.getTime();
+    const result = `Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`;
+    console.log(result);
+    return result;
+  }
+
+  sotish(mahsulot, soni) {
+    const time = this.getTime();
+    if (this[mahsulot] >= soni) {
+      this[mahsulot] -= soni;
+      console.log(`Hozir ${time}da ${soni}ta ${mahsulot} sotildi!`);
+    } else {
+      console.log(`Hozir ${time}da yetarli ${mahsulot} mavjud emas!`);
+    }
+  }
+
+  qabul(mahsulot, soni) {
+    const time = this.getTime();
+    if (this[mahsulot] !== undefined) {
+      this[mahsulot] += soni;
+      console.log(`Hozir ${time}da ${soni}ta ${mahsulot} qabul qilindi!`);
+    }
+  }
+}
+
+const shop = new Shop(4, 5, 2);
+shop.qoldiq();
+shop.sotish("non", 3);
+shop.qabul("cola", 4);
+shop.qoldiq();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //B - TASK
 //Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin
 //masalan countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
- function countDigits(str) {
-  if (typeof str !== "string") return 0;
+//  function countDigits(str) {
+//   if (typeof str !== "string") return 0;
 
-  let count = 0;
-  for (const char of str) {
-    if (char >= "0" && char <= "9") {
-      count++;
-    }
-  }
-  return count;
-}
+//   let count = 0;
+//   for (const char of str) {
+//     if (char >= "0" && char <= "9") {
+//       count++;
+//     }
+//   }
+//   return count;
+// }
 
-console.log(countDigits("ad2a54y79wet0sfgb9"));
+// console.log(countDigits("ad2a54y79wet0sfgb9"));
 
 
 
@@ -31,130 +94,3 @@ console.log(countDigits("ad2a54y79wet0sfgb9"));
 //     return count;
 // }
 // console.log(countLetter("e", "engineer")); 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//  console.log("Jack Ma maslahatlari");
-//  const list = [
-//     "yaxshi talaba boling", // 0-20
-//     "togri boshliq tanlang va koproq xato qiling", // 20-30
-//     "uzingizga ishlatishni boshlang", // 30-40
-//     "siz kuchli bolgan narsalarni qiling", // 40-50
-//     "yoshlarga investitsiya qiling", //50-60
-//     "endi dam oling, foydasi yoq endi", // 60
-//  ];
-
-// // CALLBACK FUNCTION
-//  function maslahatBering(a, callback) {
-//     if(typeof a !== "number")  callback("insert a number",null);
-//     else if(a <=20) callback(null, list[0]);
-//      else if(a > 20 && a <=30) callback(null, list[1]);
-//     else if(a > 30 && a <=40) callback(null, list[2]);
-//      else if(a > 40 && a <=50) callback(null, list[3]);
-//       else if(a > 50 && a <=60) callback(null, list[4]);
-//     else{
-//       setInterval(function(){
-//           callback(null, list[5]);
-
-//       }, 1000);
-//         callback(null, list[5]);
-//     }
-//  }
-
-// console.log('passed here 0');
-//  maslahatBering(
-   
-//    65, (err, data) => {
-//     if(err) console.log('ERROR: ', err);
-//     else  {
-//        console.log('javob: ', data);
-//     }
-//  });
-//  console.log('passed here 1');
-
-
-// ASYNC FUNCTION
-
-//   async function maslahatBering(a,) {
-//     if(typeof a !== "number")  throw new Error("insert a number");
-//     else if(a <=20)  return list[0];
-//      else if(a > 20 && a <=30) return list[1];
-//     else if(a > 30 && a <=40) return list[2];
-//      else if(a > 40 && a <=50) return list[3];
-//       else if(a > 50 && a <=60) return list[4];
-//     else{
-//         return  new Promise((resolve, reject) => {
-//             setTimeout(() => {
-//                 resolve(list[5]);
-//             }, 1000);
-//          });                   
-//     }
-//  }
- // call viathen & catch
-// console.log('passed here 0');
-//  maslahatBering(20).then(data => {
-//  console.log('javob: ', data);
-//  }).catch(err => {
-//    console.log('ERROR: ', err);
-
-//  });
-//  console.log('passed here 1');
-
-
-// call via async & await
-// async function run() {
-//  let javob = await maslahatBering(65);
-//  console.log(javob);
-//   javob = await maslahatBering(70);
-//  console.log(javob);
-//  javob = await maslahatBering(41);
-//  console.log(javob);
-// }
-// run();
-
-
-//  function maslahatBering(a, callback) {
-//     if(typeof a !== "number")  callback("insert a number",null);
-//     else if(a <=20) callback(null, list[0]);
-//      else if(a > 20 && a <=30) callback(null, list[1]);
-//     else if(a > 30 && a <=40) callback(null, list[2]);
-//      else if(a > 40 && a <=50) callback(null, list[3]);
-//       else if(a > 50 && a <=60) callback(null, list[4]);
-//     else{
-//       setTimeout(function(){
-//           callback(null, list[5]);
-
-//       }, 5000);
-//         callback(null, list[5]);
-//     }
-//  }
-
-// console.log('passed here 0');
-//  maslahatBering(
-   
-   // 65, (err, data) => {
-//     if(err) console.log('ERROR: ', err);
-//     else  {
-//        console.log('javob: ', data);
-//     }
-//  });
-//  console.log('passed here 1');

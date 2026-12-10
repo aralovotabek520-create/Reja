@@ -3,17 +3,10 @@ const express = require('express');
 const app = express();
 const fs = require('fs');   
 
-// let user;
-// fs .readFile("database/user.json", "utf-8", (err, data) => {
-//     if(err) {
-//         console.log("ERROR: ", err);
-//     } else {
-//         user = JSON.parse(data);
-//     }
-// });
-
 // MongoDB chaqirish
 const db = require("./server").db("Reja");
+const mongodb = require("mongodb");
+
 
 
 
@@ -30,19 +23,24 @@ app.set("view engine", "ejs");
 
 // 4: Routing code
 app.post("/create-item", (req, res) => {
-    console.log('usserentered /create-item');
-  console.log(req.body);
-  const new_reja = req.body.item ?? req.body.reja;
+    console.log('user entered /create-item');
+  const new_reja = req.body.reja;
   db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
    console.log(data.ops);
     res.json(data.ops[0]);
   });
 });
-// console.log(req.body);
-//     res.json({test: "success"});
-// app.get('/author', (req, res) => {
-//     res.render("author", { user: user });
-// });
+
+app.post("/delete-item", async (req, res) => {
+  try {
+    const id = req.body.id;
+    await db.collection("plans").deleteOne({ _id: new mongodb.ObjectId(id) });
+    res.json({ state: "success" });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ state: "error" });
+  }
+});
 
 
 app.get('/', function(req, res) {
