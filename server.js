@@ -1,19 +1,19 @@
 const http = require("http");
 const mongodb = require("mongodb");
 let db;
-const connectionString ="mongodb+srv://Otabek:Sinchang2004@cluster0.z4mcrk4.mongodb.net/Reja";
+const connectionString = "mongodb+srv://Otabek:Sinchang2004@cluster0.z4mcrk4.mongodb.net/Reja";
 mongodb.connect(connectionString, {
-    useNewUrlParser: true, 
+    useNewUrlParser: true,
     useUnifiedTopology: true
 }, (err, client) => {
-    if(err) console.log("ERROR on connection MongoDB", err);
+    if (err) console.log("ERROR on connection MongoDB", err);
     else {
         console.log("MongoDB connection succeed");
         module.exports = client;
         const app = require("./app");
         const server = http.createServer(app);
         const PORT = 3000;
-        server.listen(PORT, function() {
+        server.listen(PORT, function () {
             console.log(`The server is running successfully on port: ${PORT}, http://localhost:${PORT}`);
         });
     }

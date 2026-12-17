@@ -1,18 +1,61 @@
-//D - TASK 
-//Shunday function tuzing, u 2ta string parametr ega bolsin, hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin. MASALAN: checkContent("mitgroup", "gmtiprou") return qiladi true;
+//F - TASK
+//Yagona string argumentga ega findDoublers nomli function tuzing
+//Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa
+//true yokida false natija qaytarsin. MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
 
-function checkContent(str1, str2) {
-  if (str1.length !== str2.length) {
+function findDoublers(str) {
+  if (typeof str !== "string") {
     return false;
   }
-const sorted1 = str1.split('').sort().join('');
-  const sorted2 = str2.split('').sort().join('');
 
-  return sorted1 === sorted2;
+  const seen = new Set();
+
+  for (const char of str) {
+    if (seen.has(char)) {
+      return true;
+    }
+    seen.add(char);
+  }
+
+  return false;
 }
 
-console.log(checkContent("mitgroup", "gmtiprou")); // true
-console.log(checkContent("mitgroup", "gmtiprxx")); // false
+// Tekshirish:
+console.log(findDoublers("hello")); // true ('l' takrorlangan)
+console.log(findDoublers("world")); // false (takrorlanish yo'q)
+console.log(findDoublers(""));      // false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// //D - TASK 
+// //Shunday function tuzing, u 2ta string parametr ega bolsin, hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin. MASALAN: checkContent("mitgroup", "gmtiprou") return qiladi true;
+
+// function checkContent(str1, str2) {
+//   if (str1.length !== str2.length) {
+//     return false;
+//   }
+// const sorted1 = str1.split('').sort().join('');
+//   const sorted2 = str2.split('').sort().join('');
+
+//   return sorted1 === sorted2;
+// }
+
+// console.log(checkContent("mitgroup", "gmtiprou")); // true
+// console.log(checkContent("mitgroup", "gmtiprxx")); // false
 
 
 
