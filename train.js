@@ -1,29 +1,65 @@
-//F - TASK
-//Yagona string argumentga ega findDoublers nomli function tuzing
-//Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa
-//true yokida false natija qaytarsin. MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
+// K - TASK
+// Shunday function yozing, u string qabul qilsin va string ichidagi unli harflar sonini qaytarsin.
+// MASALAN: countVowels("string") return 1;
 
-function findDoublers(str) {
-  if (typeof str !== "string") {
-    return false;
-  }
+function countVowels(str) {
+  const vowels = "aeiouAEIOU";
+  let count = 0;
 
-  const seen = new Set();
-
-  for (const char of str) {
-    if (seen.has(char)) {
-      return true;
+  for (let i = 0; i < str.length; i++) {
+    if (vowels.includes(str[i])) {
+      count++;
     }
-    seen.add(char);
   }
 
-  return false;
+  return count;
 }
 
-// Tekshirish:
-console.log(findDoublers("hello")); // true ('l' takrorlangan)
-console.log(findDoublers("world")); // false (takrorlanish yo'q)
-console.log(findDoublers(""));      // false
+console.log(countVowels("string")); // 1
+console.log(countVowels("Salom"));  // 2
+console.log(countVowels("HELLO"));  // 2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// //F - TASK
+// //Yagona string argumentga ega findDoublers nomli function tuzing
+// //Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa
+// //true yokida false natija qaytarsin. MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
+
+// function findDoublers(str) {
+//   if (typeof str !== "string") {
+//     return false;
+//   }
+
+//   const seen = new Set();
+
+//   for (const char of str) {
+//     if (seen.has(char)) {
+//       return true;
+//     }
+//     seen.add(char);
+//   }
+
+//   return false;
+// }
+
+// // Tekshirish:
+// console.log(findDoublers("hello")); // true ('l' takrorlangan)
+// console.log(findDoublers("world")); // false (takrorlanish yo'q)
+// console.log(findDoublers(""));      // false
 
 
 
